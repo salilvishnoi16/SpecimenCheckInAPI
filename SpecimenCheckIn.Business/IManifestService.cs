@@ -1,19 +1,18 @@
-﻿using SpecimenCheckIn.Data.Entities;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+using SpecimenCheckIn.Business.DTOs;
 
 namespace SpecimenCheckIn.Business
 {
     public interface IManifestService
     {
-        Task<List<Manifest>> GetManifests(int labId);
+        Task<List<ManifestListItemDto>> GetManifests(int labId);
 
-        Task<Manifest> GetManifest(int manifestId, int labId);
+        Task<ManifestDetailDto> GetManifest(int manifestId, int labId);
 
-        Task ReceiveSpecimen(int manifestId, int specimenId, int labId);
+        Task<ManifestDetailDto> ReceiveSpecimen(int manifestId, int specimenId, int labId);
 
-        Task FlagSpecimen(int manifestId, int specimenId, int labId);
+        Task<ManifestDetailDto> FlagSpecimen(int manifestId, int specimenId, int labId);
 
-        Task CloseManifest(int manifestId, int labId);
+        Task<ManifestDetailDto> CloseManifest(int manifestId, int labId);
     }
 }
+

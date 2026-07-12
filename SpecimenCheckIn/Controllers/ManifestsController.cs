@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using SpecimenCheckIn.Business;
 
 namespace SpecimenCheckIn.API.Controllers
@@ -9,84 +9,41 @@ namespace SpecimenCheckIn.API.Controllers
     {
         private readonly IManifestService _service;
 
-        public ManifestsController(
-            IManifestService service)
+        public ManifestsController(IManifestService service)
         {
             _service = service;
         }
 
+        private int LabId => (int)HttpContext.Items["LabId"]!;
+
         [HttpGet]
-        public async Task<IActionResult>
-            GetManifests()
+        public async Task<IActionResult> GetManifests()
         {
-            int labId =
-                Convert.ToInt32(
-                    HttpContext.Items["LabId"]);
-
-            return Ok(
-                await _service.GetManifests(
-                    labId));
+            return Ok(await _service.GetManifests(LabId));
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult>
-            GetManifest(int id)
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetManifest(int id)
         {
-            int labId =
-                Convert.ToInt32(
-                    HttpContext.Items["LabId"]);
-
-            return Ok(
-                await _service.GetManifest(
-                    id,
-                    labId));
+            return Ok(await _service.GetManifest(id, LabId));
         }
 
-        [HttpPost("{id}/specimens/{sid}/receive")]
-        public async Task<IActionResult>
-            Receive(int id, int sid)
+        [HttpPost("{id:int}/specimens/{sid:int}/receive")]
+        public async Task<IActionResult> Receive(int id, int sid)
         {
-            int labId =
-                Convert.ToInt32(
-                    HttpContext.Items["LabId"]);
-
-            await _service.ReceiveSpecimen(
-                id,
-                sid,
-                labId);
-
-            return Ok();
+            return Ok(await _service.ReceiveSpecimen(id, sid, LabId));
         }
 
-        [HttpPost("{id}/specimens/{sid}/flag")]
-        public async Task<IActionResult>
-            Flag(int id, int sid)
+        [HttpPost("{id:int}/specimens/{sid:int}/flag")]
+        public async Task<IActionResult> Flag(int id, int sid)
         {
-            int labId =
-                Convert.ToInt32(
-                    HttpContext.Items["LabId"]);
-
-            await _service.FlagSpecimen(
-                id,
-                sid,
-                labId);
-
-            return Ok();
+            return Ok(await _service.FlagSpecimen(id, sid, LabId));
         }
 
-        [HttpPost("{id}/close")]
-        public async Task<IActionResult>
-            Close(int id)
+        [HttpPost("{id:int}/close")]
+        public async Task<IActionResult> Close(int id)
         {
-            int labId =
-                Convert.ToInt32(
-                    HttpContext.Items["LabId"]);
-
-            await _service.CloseManifest(
-                id,
-                labId);
-
-            return Ok();
+            return Ok(await _service.CloseManifest(id, LabId));
         }
     }
 }

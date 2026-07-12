@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+using System;
+using System.Text.Json.Serialization;
 
 namespace SpecimenCheckIn.Data.Entities
 {
@@ -13,6 +14,14 @@ namespace SpecimenCheckIn.Data.Entities
         public string Patient { get; set; }
 
         public SpecimenStatus Status { get; set; }
+
+        public string? Site { get; set; }
+
+        public string? Provider { get; set; }
+
+        public string? ReceivedBy { get; set; }
+
+        public DateTime? ReceivedAt { get; set; }
 
         [JsonIgnore]
         public Manifest Manifest { get; set; }
