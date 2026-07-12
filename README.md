@@ -195,3 +195,4 @@ with `title`, `status`, and `detail`.
   the response headers.
 
 Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
+Open the API in Visual Studio and Make the SpecimenCheckIn.API as startup project then execute it from Visual Studio.
