@@ -1,0 +1,20 @@
+﻿using System.Text.Json.Serialization;
+
+namespace SpecimenCheckIn.Data.Entities
+{
+    public class Specimen
+    {
+        public int Id { get; set; }
+
+        public int ManifestId { get; set; }
+
+        public string Code { get; set; }
+
+        public string Patient { get; set; }
+
+        public SpecimenStatus Status { get; set; }
+
+        [JsonIgnore]
+        public Manifest Manifest { get; set; }
+    }
+}
